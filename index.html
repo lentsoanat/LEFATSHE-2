@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070B14" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="LEFATSHE" />
+    <title>LEFATSHE.WORLD — Interactive World Data Atlas</title>
+    <meta
+      name="description"
+      content="Explore every country on Earth through live public data. Compare economies, demographics, industries, trade routes, weather hazards, and regional news in 2D and 3D."
+    />
+    <link rel="canonical" href="https://lefatshe-world.vercel.app/" />
+    <meta property="og:url" content="https://lefatshe-world.vercel.app/" />
+    <meta property="og:title" content="LEFATSHE.WORLD — Interactive World Data Atlas" />
+    <meta
+      property="og:description"
+      content="Explore economies, populations, trade routes, weather hazards, and local news on one interactive 2D &amp; 3D world map."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lefatshe-world.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LEFATSHE.WORLD — Interactive World Data Atlas" />
+    <meta name="twitter:description" content="Explore every country worldwide with live public data in 2D and 3D." />
+    <meta name="twitter:image" content="https://lefatshe-world.vercel.app/og.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      />
+    </noscript>
+    <style id="solar-intro-boot-style">
+      #solar-intro-boot {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: none;
+        background: #07111f;
+        color: #f8fafc;
+        font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        overflow: hidden;
+      }
+      #solar-intro-boot.is-active { display: block; }
+      #solar-intro-boot.is-light { background: #d4e6f8; color: #0f172a; }
+      #solar-intro-boot .sib-glow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.28), transparent 56%),
+          radial-gradient(circle at 72% 28%, rgba(14, 165, 233, 0.16), transparent 44%);
+      }
+      #solar-intro-boot .sib-caption {
+        position: fixed;
+        bottom: max(1.35rem, env(safe-area-inset-bottom));
+        left: max(1.25rem, env(safe-area-inset-left));
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      #solar-intro-boot .sib-eyebrow {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #67e8f9;
+      }
+      #solar-intro-boot.is-light .sib-eyebrow { color: #075985; }
+      #solar-intro-boot .sib-title {
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      #solar-intro-boot .sib-sub {
+        margin-top: 2px;
+        font-size: 11px;
+        opacity: 0.82;
+      }
+      #solar-intro-boot .sib-track {
+        margin-top: 6px;
+        height: 2px;
+        width: 160px;
+        overflow: hidden;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.15);
+      }
+      #solar-intro-boot.is-light .sib-track { background: rgba(15, 23, 42, 0.12); }
+      #solar-intro-boot .sib-bar {
+        height: 100%;
+        width: 38%;
+        background: #38bdf8;
+        transform-origin: left center;
+        animation: sibSlide 1.35s ease-in-out infinite;
+      }
+      #solar-intro-boot.is-light .sib-bar { background: #0284c7; }
+      #solar-intro-boot .sib-skip {
+        position: fixed;
+        bottom: max(1.25rem, env(safe-area-inset-bottom));
+        right: max(1.25rem, env(safe-area-inset-right));
+        z-index: 3;
+        min-height: 40px;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(13, 22, 40, 0.92);
+        color: #f8fafc;
+        padding: 0 16px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      #solar-intro-boot.is-light .sib-skip {
+        border-color: rgba(15, 23, 42, 0.15);
+        background: rgba(255, 255, 255, 0.94);
+        color: #0f172a;
+      }
+      @keyframes sibSlide {
+        0% { transform: translateX(-25%) scaleX(0.6); }
+        50% { transform: translateX(95%) scaleX(1.1); }
+        100% { transform: translateX(250%) scaleX(0.6); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #solar-intro-boot .sib-bar { animation: none; width: 45%; }
+      }
+    </style>
+  </head>
+  <body class="bg-[#DCE6F2] text-slate-900 dark:bg-[#090D16] dark:text-slate-100 antialiased selection:bg-cyan-500/25 selection:text-cyan-950 dark:selection:bg-cyan-500/30 dark:selection:text-cyan-100">
+    <div id="solar-intro-boot" data-testid="solar-intro-boot" aria-label="Loading solar system intro">
+      <div class="sib-glow" aria-hidden="true"></div>
+      <div class="sib-caption">
+        <span class="sib-eyebrow">SOLAR SYSTEM</span>
+        <span id="solar-intro-boot-title" class="sib-title">Our Solar System</span>
+        <span class="sib-sub">Preparing orbital flight…</span>
+        <div class="sib-track"><div class="sib-bar"></div></div>
+      </div>
+      <button id="solar-intro-boot-skip" type="button" class="sib-skip" data-testid="skip-solar-intro-boot">
+        Skip Intro
+      </button>
+    </div>
+    <script>
+      (function () {
+        try {
+          var p = window.location.pathname || '/';
+          var q = new URLSearchParams(window.location.search || '');
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var isAtlas = p === '/atlas' || p.indexOf('/atlas/') === 0 || q.has('country') || q.has('tab') || q.has('metric') || q.has('region') || q.has('projection') || q.has('sector') || q.has('horizon') || q.has('mapType') || q.has('kid');
+          var hasCountry = !!(q.get('country') || '').trim();
+          var introExplicit = q.get('intro') === '1';
+          var show = !reduced && isAtlas && q.get('autostart') !== '1' && q.get('projection') !== '2d' && !q.get('panel') && (introExplicit || (!hasCountry && p.indexOf('/atlas') === 0));
+          var el = document.getElementById('solar-intro-boot');
+          if (!show || !el) return;
+          var theme = q.get('theme');
+          var isLight = theme === 'light' || (!theme && (q.get('kid') === '1' || localStorage.getItem('terrapulse_visual_theme_v1') === 'light'));
+          if (isLight) el.classList.add('is-light');
+          el.classList.add('is-active');
+          var skipBtn = document.getElementById('solar-intro-boot-skip');
+          var onSkip = function () {
+            window.__LEFATSHE_INTRO_SKIPPED__ = true;
+            if (el.parentNode) el.parentNode.removeChild(el);
+          };
+          if (skipBtn) skipBtn.addEventListener('click', onSkip);
+          window.addEventListener('keydown', function onKey(e) {
+            if (e.key === 'Escape') {
+              onSkip();
+              window.removeEventListener('keydown', onKey);
+            }
+          });
+        } catch (_) {}
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
