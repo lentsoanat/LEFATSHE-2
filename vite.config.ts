@@ -289,6 +289,11 @@ export default defineConfig(() => {
                 test: /node_modules[\\/]recharts[\\/]/,
                 priority: 10,
               },
+              {
+                name: 'panel-boundary',
+                test: /PanelErrorBoundary\.tsx$/,
+                priority: 5,
+              },
             ],
           },
         },
